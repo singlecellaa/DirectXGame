@@ -3,7 +3,7 @@
 
 namespace dx3d 
 {
-#define DX3DGraphicsLogErrorAndThrow(hr, message)\
+#define DX3DGraphicsLogThrowOnFail(hr, message)\
 	do {\
 		HRESULT res = (hr);\
 		if (FAILED(res))\
