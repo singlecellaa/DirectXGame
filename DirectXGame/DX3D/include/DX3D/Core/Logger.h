@@ -23,21 +23,13 @@ namespace dx3d
 	private:
 		LogLevel m_logLevel = LogLevel::Error;
 	};
-
-#define DX3DLogInfo(message)\
-		getLogger().log((Logger::LogLevel::Info), message);
-
-#define DX3DLogWarning(message)\
-		getLogger().log((Logger::LogLevel::Warning), message);
-
-#define DX3DLogError(message)\
-		getLogger().log((Logger::LogLevel::Error), message);
-
-#define DX3DLogErrorAndThrow(message)\
-	do {\
-		DX3DLogError(message)\
-		throw std::runtime_error(message);\
-	} while(0)
-
 }
 
+#define DX3DLog(logger, type, message)\
+		logger.log((type), message)
+
+#define DX3DLogThrow(logger, exception, type, message)\
+	do{\
+		DX3DLog(logger, type, message);\
+		throw exception(message);\
+	} while (0)
